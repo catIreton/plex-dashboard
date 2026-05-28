@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plex Dashboard — Coming Soon</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f13;
+      font-family: 'Inter', sans-serif;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* Starfield */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+      opacity: var(--o, 0.6);
+    }
+    @keyframes twinkle {
+      from { opacity: var(--o, 0.6); transform: scale(1); }
+      to   { opacity: 0.1; transform: scale(0.6); }
+    }
+
+    /* Moon */
+    .moon {
+      position: fixed;
+      top: 60px;
+      right: 100px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff8dc, #f5e97a);
+      box-shadow: 0 0 40px 10px rgba(245, 233, 122, 0.25);
+      z-index: 0;
+    }
+    .moon::after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 18px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.07);
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 3.5rem 2.5rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 2rem;
+      backdrop-filter: blur(12px);
+      max-width: 480px;
+      width: 90%;
+    }
+
+    /* Sleeping Cat SVG */
+    .cat-wrap {
+      margin-bottom: 1.8rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* Z z z */
+    .zzz {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #a78bfa;
+      animation: zzz 2.8s ease-in-out infinite;
+      display: inline-block;
+      margin-top: -0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    @keyframes zzz {
+      0%   { opacity: 0; transform: translate(0, 0)  scale(0.8); }
+      30%  { opacity: 1; }
+      70%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(16px, -18px) scale(1.2); }
+    }
+    .zzz:nth-child(2) { animation-delay: 0.9s;  font-size: 0.85rem; }
+    .zzz:nth-child(3) { animation-delay: 1.8s;  font-size: 0.7rem; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .divider {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      border-radius: 2px;
+      margin: 1.4rem auto;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.35rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #7c3aed;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 999px;
+    }
+
+    /* Ground shadow under card */
+    .shadow {
+      position: relative;
+      z-index: 0;
+      width: 60%;
+      height: 20px;
+      margin-top: -10px;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.18) 0%, transparent 70%);
+      filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starfield -->
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+
+  <div class="card">
+    <!-- Sleeping Cat SVG -->
+    <div class="cat-wrap">
+      <svg width="160" height="120" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body (curled) -->
+        <ellipse cx="80" cy="85" rx="52" ry="28" fill="#c4a882"/>
+        <!-- Tail -->
+        <path d="M128 85 Q148 70 144 55 Q140 42 130 48 Q122 54 128 65" stroke="#b8976e" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- Head -->
+        <ellipse cx="58" cy="65" rx="26" ry="24" fill="#c4a882"/>
+        <!-- Ear left -->
+        <polygon points="36,50 30,30 50,44" fill="#c4a882"/>
+        <polygon points="38,48 33,34 48,44" fill="#e8b4b8"/>
+        <!-- Ear right -->
+        <polygon points="68,47 72,28 82,44" fill="#c4a882"/>
+        <polygon points="69,47 73,32 80,44" fill="#e8b4b8"/>
+        <!-- Face -->
+        <!-- Closed sleepy eyes -->
+        <path d="M48 65 Q53 61 58 65" stroke="#5a3e2b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M62 64 Q67 60 72 64" stroke="#5a3e2b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Nose -->
+        <ellipse cx="60" cy="71" rx="4" ry="3" fill="#e8878f"/>
+        <!-- Mouth -->
+        <path d="M57 74 Q60 78 63 74" stroke="#5a3e2b" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <!-- Whiskers left -->
+        <line x1="56" y1="71" x2="30" y2="67" stroke="#5a3e2b" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        <line x1="56" y1="73" x2="30" y2="75" stroke="#5a3e2b" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        <!-- Whiskers right -->
+        <line x1="64" y1="71" x2="88" y2="67" stroke="#5a3e2b" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        <line x1="64" y1="73" x2="88" y2="75" stroke="#5a3e2b" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        <!-- Paws -->
+        <ellipse cx="62" cy="105" rx="16" ry="8" fill="#b8976e"/>
+        <ellipse cx="90" cy="108" rx="14" ry="7" fill="#b8976e"/>
+        <!-- Belly stripe -->
+        <ellipse cx="85" cy="88" rx="22" ry="14" fill="#d4b896" opacity="0.5"/>
+      </svg>
+
+      <!-- Z z z floating -->
+      <div style="position:relative; height:0; overflow:visible; text-align:left; margin-left:96px; margin-top:-70px;">
+        <span class="zzz" style="position:absolute; top:0; left:0;">z</span>
+        <span class="zzz" style="position:absolute; top:-8px; left:14px;">z</span>
+        <span class="zzz" style="position:absolute; top:-16px; left:24px;">z</span>
+      </div>
+    </div>
+
+    <h1>Plex Dashboard</h1>
+    <div class="divider"></div>
+    <p>Something cozy is being built.<br/>Check back soon — the cat is resting in the meantime.</p>
+    <div class="badge">Coming Soon</div>
+  </div>
+
+  <div class="shadow"></div>
+
+  <script>
+    // Generate random stars
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        --d: ${(Math.random() * 4 + 2).toFixed(1)}s;
+        --o: ${(Math.random() * 0.5 + 0.2).toFixed(2)};
+        animation-delay: ${(Math.random() * 5).toFixed(1)}s;
+      `;
+      container.appendChild(s);
+    }
+  </script>
+</body>
+</html>
